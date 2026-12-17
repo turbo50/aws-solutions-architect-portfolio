@@ -1,0 +1,33 @@
+digraph FinOps {
+ graph [rankdir=TB,bgcolor="white",pad="0.25",nodesep="0.25",ranksep="0.45",fontname="DejaVu Sans",label="Gouvernance FinOps multi-comptes AWS",labelloc=t,fontsize=22];
+ node [shape=box,style="rounded,filled",fillcolor="#f3f6fa",color="#60758a",fontname="DejaVu Sans",fontsize=11,margin="0.18,0.12"];
+ edge [color="#718096",fontname="DejaVu Sans",fontsize=10];
+ subgraph cluster_m {label="Management account — facturation consolidée"; color="#234e76"; style=rounded;
+ billing [label="AWS Billing / Cost Explorer",fillcolor="#e3effb"];
+ ou [label="Cost Category: OrganizationalUnit
+Mapping compte → OU"];
+ app [label="Cost Category: Application
+Inherited Value du tag"];
+ budget [label="AWS Budgets
+50 / 80 / 100 % + forecast",fillcolor="#e3effb"];
+ anomaly [label="Cost Anomaly Detection
+Services + OU",fillcolor="#e3effb"];
+ approval [label="Approbation manuelle
+Budget Action de test",fillcolor="#fff0d6"];
+ role [label="Rôle IAM d'exécution
+AWS Organizations / SCP",fillcolor="#fff0d6"];
+ billing -> {ou app}; ou -> {budget anomaly}; billing -> anomaly; budget -> approval -> role;
+ }
+ subgraph cluster_org {label="AWS Organizations — comptes membres";color="#60758a";style=rounded;
+ dev [label="Development-OU
+Dev"]; share [label="Infrastructure-OU
+Share"]; sandbox [label="Sanbox-OU
+Sanbox",fillcolor="#ffecd9",color="#b96516"]; security [label="Security-OU
+Log + Security"]; prod [label="Production-OU
+prod — hors déploiements",fillcolor="#f2f2f2",style="rounded,dashed,filled"];
+ {rank=same;dev;share;sandbox;security;prod;}
+ }
+ {dev share sandbox security prod} -> billing [style=dashed, constraint=false];
+ role -> sandbox [label="SCP Deny RunInstances
+compte seul",color="#b96516",penwidth=2];
+ }

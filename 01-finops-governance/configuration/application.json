@@ -1,0 +1,13 @@
+{
+  "RuleVersion": "CostCategoryExpression.v1",
+  "Rules": [
+    {
+      "Type": "INHERITED_VALUE",
+      "InheritedValue": {
+        "DimensionName": "TAG",
+        "DimensionKey": "Application"
+      }
+    }
+  ],
+  "DefaultValue": "Unallocated"
+}

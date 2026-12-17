@@ -1,0 +1,26 @@
+{
+  "AccountId": "<MANAGEMENT_ACCOUNT_ID>",
+  "BudgetName": "Budget-Sanbox-Test-Action",
+  "NotificationType": "ACTUAL",
+  "ActionType": "APPLY_SCP_POLICY",
+  "ActionThreshold": {
+    "ActionThresholdType": "PERCENTAGE",
+    "ActionThresholdValue": 100
+  },
+  "Definition": {
+    "ScpActionDefinition": {
+      "PolicyId": "<SCP_ID>",
+      "TargetIds": [
+        "<SANBOX_ACCOUNT_ID>"
+      ]
+    }
+  },
+  "ExecutionRoleArn": "arn:aws:iam::<MANAGEMENT_ACCOUNT_ID>:role/Role-LAB-BudgetAction-SCP",
+  "ApprovalModel": "MANUAL",
+  "Subscribers": [
+    {
+      "SubscriptionType": "EMAIL",
+      "Address": "<VERIFIED_EMAIL>"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "RuleVersion": "CostCategoryExpression.v1",
+  "Rules": [
+    {
+      "Type": "REGULAR",
+      "Value": "Development-OU",
+      "Rule": {
+        "Dimensions": {
+          "Key": "LINKED_ACCOUNT",
+          "Values": [
+            "<DEV_ACCOUNT_ID>"
+          ],
+          "MatchOptions": [
+            "EQUALS"
+          ]
+        }
+      }
+    },
+    {
+      "Type": "REGULAR",
+      "Value": "Infrastructure-OU",
+      "Rule": {
+        "Dimensions": {
+          "Key": "LINKED_ACCOUNT",
+          "Values": [
+            "<SHARE_ACCOUNT_ID>"
+          ],
+          "MatchOptions": [
+            "EQUALS"
+          ]
+        }
+      }
+    },
+    {
+      "Type": "REGULAR",
+      "Value": "Production-OU",
+      "Rule": {
+        "Dimensions": {
+          "Key": "LINKED_ACCOUNT",
+          "Values": [
+            "<PROD_ACCOUNT_ID>"
+          ],
+          "MatchOptions": [
+            "EQUALS"
+          ]
+        }
+      }
+    },
+    {
+      "Type": "REGULAR",
+      "Value": "Sanbox-OU",
+      "Rule": {
+        "Dimensions": {
+          "Key": "LINKED_ACCOUNT",
+          "Values": [
+            "<SANBOX_ACCOUNT_ID>"
+          ],
+          "MatchOptions": [
+            "EQUALS"
+          ]
+        }
+      }
+    },
+    {
+      "Type": "REGULAR",
+      "Value": "Security-OU",
+      "Rule": {
+        "Dimensions": {
+          "Key": "LINKED_ACCOUNT",
+          "Values": [
+            "<LOG_ACCOUNT_ID>",
+            "<SECURITY_ACCOUNT_ID>"
+          ],
+          "MatchOptions": [
+            "EQUALS"
+          ]
+        }
+      }
+    },
+    {
+      "Type": "REGULAR",
+      "Value": "Management",
+      "Rule": {
+        "Dimensions": {
+          "Key": "LINKED_ACCOUNT",
+          "Values": [
+            "<MANAGEMENT_ACCOUNT_ID>"
+          ],
+          "MatchOptions": [
+            "EQUALS"
+          ]
+        }
+      }
+    }
+  ],
+  "DefaultValue": "Unclassified"
+}

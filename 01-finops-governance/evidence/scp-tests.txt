@@ -1,0 +1,11 @@
+LAB 01 / SCP tests — sanitized excerpts from learner-provided output
+
+TEST 1 — Before SCP
+An error occurred (DryRunOperation) when calling the RunInstances operation: Request would have succeeded, but DryRun flag is set.
+
+TEST 2 — SCP attached
+An error occurred (UnauthorizedOperation) when calling the RunInstances operation: You are not authorized to perform this operation. User: <REDACTED_PRINCIPAL> is not authorized to perform: ec2:RunInstances on resource: <REDACTED_RESOURCE> with an explicit deny in a service control policy: <REDACTED_POLICY_ARN>.
+[Encoded authorization failure message omitted.]
+
+TEST 3 — Rollback
+Learner confirmation: Test 3 also OK. Raw output not supplied; no synthetic log inserted.
